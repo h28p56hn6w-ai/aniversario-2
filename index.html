@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros 11 Años Juntos</title>
+    <style>
+        :root {
+            --rosa-pastel: #fff0f3;
+            --rosa-vibrante: #ff85a2;
+            --rosa-fuerte: #ff4d6d;
+            --texto: #590d22;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--rosa-pastel);
+            color: var(--texto);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Corazones animados */
+        .heart-particle {
+            position: fixed;
+            top: -10%;
+            color: var(--rosa-vibrante);
+            font-size: 1.2rem;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        header {
+            padding: 50px 20px;
+            background: white;
+            border-bottom: 2px solid var(--rosa-vibrante);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            color: var(--rosa-fuerte);
+        }
+
+        /* Estilo del Contador */
+        .timer-container {
+            background: rgba(255, 255, 255, 0.8);
+            display: inline-flex;
+            gap: 12px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid var(--rosa-vibrante);
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+            min-width: 50px;
+        }
+
+        .timer-val {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--rosa-fuerte);
+        }
+
+        .timer-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--rosa-vibrante);
+        }
+
+        /* Álbum */
+        .album {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .foto-card {
+            background: white;
+            padding: 12px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .foto-card:hover {
+            transform: scale(1.03);
+        }
+
+        .foto-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .caption {
+            margin-top: 12px;
+            font-weight: 600;
+            color: var(--rosa-fuerte);
+        }
+
+        footer {
+            padding: 50px;
+            font-weight: bold;
+            color: var(--rosa-vibrante);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>¡Feliz Aniversario!</h1>
+        <p>11 años de puro amor y felicidad</p>
+        
+        <div class="timer-container">
+            <div class="timer-unit"><span class="timer-val" id="years">11</span><span class="timer-label">Años</span></div>
+            <div class="timer-unit"><span class="timer-val" id="days">00</span><span class="timer-label">Días</span></div>
+            <div class="timer-unit"><span class="timer-val" id="hours">00</span><span class="timer-label">Hr</span></div>
+            <div class="timer-unit"><span class="timer-val" id="minutes">00</span><span class="timer-label">Min</span></div>
+            <div class="timer-unit"><span class="timer-val" id="seconds">00</span><span class="timer-label">Seg</span></div>
+        </div>
+    </header>
+
+    <div class="album">
+        <div class="foto-card">
+            <img src="WhatsApp Image 2026-03-08 at 7.41.26 PM (1).jpeg" alt="Foto 1">
+            <div class="caption"></div>
+        </div>
+        <div class="foto-card">
+            <img src="WhatsApp Image 2026-03-08 at 7.41.26 PM.jpeg" alt="Foto 2">
+            <div class="caption"></div>
+        </div>
+        <div class="foto-card">
+            <img src="WhatsApp Image 2026-03-08 at 7.41.27 PM (1).jpeg" alt="Foto 3">
+            <div class="caption">¡Por muchos años más!</div>
+              <div class="foto-card">
+            <img src="WhatsApp Image 2026-03-08 at 7.41.27 PM.jpeg" alt="Foto 3">
+            <div class="caption">¡Por muchos años más!</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>❤️ Siempre tú y yo ❤️</p>
+    </footer>
+
+    <script>
+        // CONFIGURACIÓN: Cambia esta fecha por la de su aniversario real
+        const fechaInicio = new Date("2015-03-08T00:00:00"); 
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+
+            const segundos = Math.floor((diferencia / 1000) % 60);
+            const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+            const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+            const diasTotales = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            
+            const anios = Math.floor(diasTotales / 365);
+            const diasRestantes = diasTotales % 365;
+
+            document.getElementById('years').innerText = anios;
+            document.getElementById('days').innerText = diasRestantes;
+            document.getElementById('hours').innerText = horas.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutos.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = segundos.toString().padStart(2, '0');
+        }
+
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        // Generar corazones flotantes
+        function crearCorazon() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(crearCorazon, 350);
+    </script>
+    <audio id="miMusica" loop>
+  <source src="tercercielo.mp3.mp3" type="audio/mpeg">
+  Tu navegador no soporta el elemento de audio.
+</audio>
+
+<button id="btnMusica" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+  🎵 Tocar para música
+</button>
+<script src="script.js">
+</script>
+</body>
+</html>
